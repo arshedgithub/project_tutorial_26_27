@@ -8,14 +8,34 @@ const students = [
 ];
 
 const server = http.createServer((req, res) => {
+    // GET https://www.baseurl.com/students
     if (req.url === "/students" && req.method === "GET") {
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify(students));
     }
-    res.writeHead(200, { "Content-Type": "text/plain" });
-    res.end("Hello, this is my first Node application 347879");
+
+    // POST https://www.baseurl.com/students
+    if (req.url === "/students" && req.method === "POST") {
+        let body = "";
+        req.on("data", (chunk) => {
+            body += chunk.toString();
+        });
+        req.on("end", () => {
+            const newStudent = JSON.parse(body);
+            students.push(newStudent);
+            res.writeHead(201, { "Content-Type": "application/json" });
+            res.end(JSON.stringify(newStudent));
+        });
+    }
 });
 
 server.listen(port, () => {
     console.log(`Server is running on http://localhost:${port}`);
 });
+
+
+
+// GET      https://www.baseurl.com/students?id=1
+// DELETE   https://www.baseurl.com/students?id=2
+// PUT      https://www.baseurl.com/students?id=4
+// POST     https://www.baseurl.com/students  body { ... }
