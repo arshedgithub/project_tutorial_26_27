@@ -8,14 +8,14 @@ const students = [
 ];
 
 const server = http.createServer((req, res) => {
-    // GET https://www.baseurl.com/students
-    if (req.url === "/students" && req.method === "GET") {
+    // GET https://www.baseurl.com/api/students
+    if (req.url === "/api/students" && req.method === "GET") {
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(JSON.stringify(students));
     }
 
-    // POST https://www.baseurl.com/students
-    if (req.url === "/students" && req.method === "POST") {
+    // POST https://www.baseurl.com/api/students
+    if (req.url === "/api/students" && req.method === "POST") {
         let body = "";
         req.on("data", (chunk) => {
             body += chunk.toString();
@@ -35,7 +35,7 @@ server.listen(port, () => {
 
 
 
-// GET      https://www.baseurl.com/students?id=1
-// DELETE   https://www.baseurl.com/students?id=2
-// PUT      https://www.baseurl.com/students?id=4
-// POST     https://www.baseurl.com/students  body { ... }
+// GET      https://www.baseurl.com/api/students?id=1
+// DELETE   https://www.baseurl.com/api/students?id=2
+// PUT      https://www.baseurl.com/api/students?id=4
+// POST     https://www.baseurl.com/api/students  body { ... }
